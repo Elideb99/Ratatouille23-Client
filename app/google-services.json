@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "614903877532",
+    "project_id": "myact-92539",
+    "storage_bucket": "myact-92539.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:614903877532:android:33160eaea8db92c6d14259",
+        "android_client_info": {
+          "package_name": "com.example.myact"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqA9W5RWMok-D0hC5jLKN6aakFm-2T9nQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

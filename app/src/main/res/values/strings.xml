@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">YOURACT</string>
+    <string name="iniziamo">Iniziamo</string>
+    <string-array name="lista_dipendenti">
+        <item>>>Seleziona dipendente</item>
+        <item>SUPERVISORE</item>
+        <item>ADDETTO ALLA SALA</item>
+        <item>ADDETTO ALLA CUCINA</item>
+    </string-array>
+
+    <string-array name="lista_attività">
+        <item>>Seleziona attività</item>
+        <item>Ristorante</item>
+        <item>Pizzeria</item>
+        <item>Pub</item>
+    </string-array>
+
+    <string-array name="lista_incarico">
+        <item>>Seleziona incarico</item>
+        <item>Addetto alla cucina</item>
+        <item>Addetto alla sala</item>
+        <item>Supervisore</item>
+    </string-array>
+    <string name="ACCEDI">accedi</string>
+    <string name="pass_dimenticata">Password dimenticata?</string>
+    <string name="start">Il modo più semplice per gestire la tua attività...</string>
+    <string name="cambia_lingua">CAMBIA LINGUA</string>
+
+    <string-array name="lista_nomemenu">
+        <item>>>Seleziona menu</item>
+        <item>Menu 1</item>
+        <item>Menu 2</item>
+        <item>Menu 3</item>
+    </string-array>
+
+</resources>
+

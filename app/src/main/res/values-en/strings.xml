@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="ACCEDI">login</string>
+<string name="pass_dimenticata">Forgot password?</string>
+<string name="cambia_lingua">CHANGE LANGUAGE</string>
+</resources>

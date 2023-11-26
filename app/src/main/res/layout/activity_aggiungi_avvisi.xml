@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/lightyellow"
+    tools:context=".AggiungiAvvisi">
+
+    <TextView
+        android:id="@+id/titoloaggiungiavviso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:gravity="center"
+        android:text="Aggiungi avviso"
+        android:textColor="@color/black"
+        android:textSize="20dp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:background="@drawable/rounded_corner"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <EditText
+            android:id="@+id/titoloinput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/rectangle_button"
+            android:hint="Titolo"
+            android:padding="10dp" />
+
+        <EditText
+            android:id="@+id/descrizioneinput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/rectangle_button"
+            android:gravity="top"
+            android:hint="Descrizione"
+            android:lines="10"
+            android:padding="10dp" />
+
+        <EditText
+            android:id="@+id/datainput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:background="@drawable/rectangle_button"
+            android:gravity="top"
+            android:hint="Data"
+            android:lines="1"
+            android:padding="10dp" />
+
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/aggiungiavvisobutton"
+        android:layout_width="157dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:background="@drawable/round_button"
+        android:backgroundTint="@color/lightgreen"
+        android:text="AGGIUNGI" />
+
+
+</LinearLayout>
+
