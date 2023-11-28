@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/lightyellow"
     android:orientation="vertical"
-    tools:context=".AggiungiAttivita">
+    tools:context=".view.AggiungiAttivita">
 
 
     <TextView

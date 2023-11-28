@@ -6,8 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.example.myact.model.Conto;
-import com.example.myact.model.ElementoDetails;
-import com.example.myact.retrofit.ContoAPI;
+import com.example.myact.presenter.retrofit.ContoAPI;
 
 import org.junit.Before;
 import org.junit.Test;

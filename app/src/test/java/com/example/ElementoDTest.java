@@ -6,38 +6,29 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNotNull;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.notNull;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.example.myact.GestioneElemento;
-import com.example.myact.databinding.ActivityGestioneElementoBinding;
-import com.example.myact.model.Elemento;
 import com.example.myact.model.ElementoDetails;
 import com.example.myact.model.ElementoDetailsDTO;
-import com.example.myact.retrofit.ElementoDAPI;
+import com.example.myact.presenter.retrofit.ElementoDAPI;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Response;
-import org.junit.runner.RunWith;
-import org.junit.Rule;
-import org.junit.Test;
+
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.io.IOException;
-import java.util.Optional;
 
 public class ElementoDTest {
 

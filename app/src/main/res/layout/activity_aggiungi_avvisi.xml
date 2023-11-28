@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/lightyellow"
-    tools:context=".AggiungiAvvisi">
+    tools:context=".view.AggiungiAvvisi">
 
     <TextView
         android:id="@+id/titoloaggiungiavviso"

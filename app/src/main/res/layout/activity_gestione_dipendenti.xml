@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/lightyellow"
-    tools:context=".GestioneDipendenti">
+    tools:context=".view.GestioneDipendenti">
 
     <Button
         android:id="@+id/buttoninserisci"
