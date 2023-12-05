@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.example.myact.R;
@@ -29,9 +30,10 @@ import retrofit2.Response;
 public class AggiungiAttivita extends AppCompatActivity {
 
     Button aggiungiattività,modificaattività;
-    EditText nomeact,indirizzoact,cittaact,telefonoact,tipoact;
+    EditText nomeact,indirizzoact,cittaact,telefonoact;
     ImageView addimage;
-    boolean validation = checkValidation();
+    Spinner attività;
+
 
 
     @Override
@@ -41,13 +43,16 @@ public class AggiungiAttivita extends AppCompatActivity {
 
         Intent intent=getIntent();
 
+
+
         aggiungiattività=findViewById(R.id.aggiungiaattivitabutton);
         modificaattività=findViewById(R.id.modificaattivitabutton);
         nomeact=findViewById(R.id.nomeattivitainput);
         indirizzoact=findViewById(R.id.indirizzoinput);
         cittaact=findViewById(R.id.cittainput);
         telefonoact=findViewById(R.id.telefonoinput);
-        tipoact=findViewById(R.id.tipoinput);
+        attività=findViewById(R.id.spinnerTipoAttività);
+
         addimage=findViewById(R.id.uploadimage);
 
 
@@ -59,7 +64,6 @@ public class AggiungiAttivita extends AppCompatActivity {
             indirizzoact.setText(attivitaextras.getIndirizzoAttivita());
             cittaact.setText(attivitaextras.getCittaAttivita());
             telefonoact.setText(attivitaextras.getTelefonoAttivita());
-            tipoact.setText(attivitaextras.getTipoAttivita());
         }
 
 
@@ -77,20 +81,19 @@ public class AggiungiAttivita extends AppCompatActivity {
         modificaattività.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                boolean validation = checkValidation();
                 if (validation) {
 
                 String nomeAttivita=String.valueOf(nomeact.getText());
                 String indirizzo=String.valueOf(indirizzoact.getText());
                 String citta=String.valueOf(cittaact.getText());
                 String telefono=String.valueOf(telefonoact.getText());
-                String tipo=String.valueOf(tipoact.getText());
 
                 Attivita attivita=new Attivita();
                 attivita.setNomeAttivita(nomeAttivita);
                 attivita.setIndirizzoAttivita(indirizzo);
                 attivita.setCittaAttivita(citta);
                 attivita.setTelefonoAttivita(telefono);
-                attivita.setTipoAttivita(tipo);
 
                 AttivitaAPI attivitaAPI=BaseEndPoint.retrofit.create(AttivitaAPI.class);
                 attivitaAPI.modificaAttivita(attivita);
@@ -102,7 +105,6 @@ public class AggiungiAttivita extends AppCompatActivity {
                             if(response.isSuccessful())
                             {
                                 Toast.makeText(AggiungiAttivita.this, "Update effettuato!", Toast.LENGTH_SHORT).show();
-
                             }
                             else
                             {
@@ -130,13 +132,14 @@ public class AggiungiAttivita extends AppCompatActivity {
         aggiungiattività.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                boolean validation = checkValidation();
 
                 if (validation) {
                     String nomeAttivita = String.valueOf(nomeact.getText());
                     String indirizzo = String.valueOf(indirizzoact.getText());
                     String citta = String.valueOf(cittaact.getText());
                     String telefono = String.valueOf(telefonoact.getText());
-                    String tipo = String.valueOf(tipoact.getText());
+                    String tipo = String.valueOf(attività.getSelectedItem());
 
                     Attivita attivita = new Attivita();
                     attivita.setNomeAttivita(nomeAttivita);
@@ -178,9 +181,9 @@ public class AggiungiAttivita extends AppCompatActivity {
     private boolean checkValidation() {
         boolean validation=true;
         if(nomeact.getText().toString().trim().length()<1 || indirizzoact.getText().toString().trim().length()<1 ||
-                cittaact.getText().toString().trim().length()<1 || telefonoact.getText().toString().trim().length()<1 || tipoact.getText().toString().trim().length()<1 )
+                cittaact.getText().toString().trim().length()<1 || telefonoact.getText().toString().trim().length()<10 || attività.getSelectedItem().equals(">Seleziona tipo attività"))
         {
-            Toast.makeText(AggiungiAttivita.this,"Uno dei campi può essere vuoto!",Toast.LENGTH_LONG).show();
+            Toast.makeText(AggiungiAttivita.this,"Errore!",Toast.LENGTH_LONG).show();
             validation=false;
         }
         return validation;

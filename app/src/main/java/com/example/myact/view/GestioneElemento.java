@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -13,6 +14,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.myact.R;
@@ -36,14 +38,18 @@ import retrofit2.Response;
 
 public class GestioneElemento extends AppCompatActivity {
 
-    Spinner spinnercategoria, spinnerlingua, spinnermenu;
+    Spinner spinnermenu;
     Button buttoninserisci;
     EditText prezzo, ingredienti, allergeni;
-
+    TextView lingua;
 
     AutoCompleteTextView nome;
     Context context=this;
-    boolean validation=checkValidation();
+    TextView nomecategoriaelemento;
+
+    public static final String NOMECATEGORIA="NOMECATEGORIA";
+    String nomec;
+
 
 
     @SuppressLint("MissingInflatedId")
@@ -52,28 +58,80 @@ public class GestioneElemento extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gestione_elemento);
 
+        nomecategoriaelemento=findViewById(R.id.nomecategoriaelemento);
 
-        spinnercategoria = findViewById(R.id.spinnerCategoria);
-        spinnercategoria.setAdapter(new ArrayAdapter<CategoriaPiatto>(this, android.R.layout.simple_spinner_dropdown_item, CategoriaPiatto.values()));
+        lingua=findViewById(R.id.lingua);
+        lingua.setText("ITALIANO");
 
-        spinnerlingua = findViewById(R.id.spinnerLingua);
-        spinnerlingua.setAdapter(new ArrayAdapter<LinguaPiatto>(this, android.R.layout.simple_spinner_dropdown_item, LinguaPiatto.values()));
-
-        buttoninserisci = findViewById(R.id.buttoninseriscielemento);
-        buttoninserisci.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                inizializeComponents();
-
-            }
-        });
+        nome=findViewById(R.id.nomepiatto);
+        prezzo = findViewById(R.id.prezzopiatto);
+        ingredienti = findViewById(R.id.ingredientipiatto);
+        allergeni = findViewById(R.id.allergenipiatto);
+        Intent intent=getIntent();
+        nomec=intent.getStringExtra(NOMECATEGORIA);
+        nomecategoriaelemento.setText(nomec);
 
         spinnermenu = findViewById(R.id.spinnerMenu);
         load();
 
         nome = findViewById(R.id.nomepiatto);
         autocompletename();
+
+        buttoninserisci = findViewById(R.id.buttoninseriscielemento);
+        buttoninserisci.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                boolean validation=checkValidation();
+                if (validation) {
+
+
+                    Elemento elemento = new Elemento();
+                    String nomep = String.valueOf(nome.getText());
+                    String ingredientip = String.valueOf(ingredienti.getText());
+                    String prezzop = String.valueOf(prezzo.getText());
+                    String allergenip = String.valueOf(allergeni.getText());
+                    String nomecategoriael=String.valueOf(nomecategoriaelemento.getText());
+                    String linguael = String.valueOf(lingua.getText());
+                    String menu = String.valueOf(spinnermenu.getSelectedItem());
+
+                    elemento.setNome(nomep);
+                    elemento.setIngredienti(ingredientip);
+                    elemento.setPrezzo(Float.parseFloat(prezzop));
+                    elemento.setAllergeni(allergenip);
+                    elemento.setCategoria(CategoriaPiatto.valueOf(nomecategoriael));
+                    elemento.setLingua(LinguaPiatto.valueOf(linguael));
+                    elemento.setMenu(menu);
+
+
+                    ElementoAPI elementoAPI = BaseEndPoint.retrofit.create(ElementoAPI.class);
+                    elementoAPI.aggiungiElemento(elemento, menu);
+
+                    Call<Elemento> postdata = elementoAPI.aggiungiElemento(elemento, menu);
+                    postdata.enqueue(new Callback<Elemento>() {
+                        @Override
+                        public void onResponse(Call<Elemento> call, Response<Elemento> response) {
+                            if (response.isSuccessful()) {
+                                Toast.makeText(GestioneElemento.this, "Piatto inserito!", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(GestioneElemento.this, "Errore!", Toast.LENGTH_SHORT).show();
+
+                            }
+                        }
+
+                        @Override
+                        public void onFailure(Call<Elemento> call, Throwable t) {
+                            Toast.makeText(GestioneElemento.this, "Piatto non inserito.", Toast.LENGTH_SHORT).show();
+                            Logger.getLogger(GestioneElemento.class.getName()).log(Level.SEVERE, "Errore!", t);
+                        }
+                    });
+
+
+                }
+
+            }
+        });
+
     }
 
     private void autocompletename() {
@@ -152,63 +210,11 @@ public class GestioneElemento extends AppCompatActivity {
     }
 
 
-    private void inizializeComponents() {
-
-        if (validation) {
-
-            prezzo = findViewById(R.id.prezzopiatto);
-            ingredienti = findViewById(R.id.ingredientipiatto);
-            allergeni = findViewById(R.id.allergenipiatto);
-            Elemento elemento = new Elemento();
-
-            String nomep = String.valueOf(nome.getText());
-            String ingredientip = String.valueOf(ingredienti.getText());
-            String prezzop = String.valueOf(prezzo.getText());
-            String allergenip = String.valueOf(allergeni.getText());
-            String categoria = String.valueOf(spinnercategoria.getSelectedItem());
-            String lingua = String.valueOf(spinnerlingua.getSelectedItem());
-            String menu = String.valueOf(spinnermenu.getSelectedItem());
-
-            elemento.setNome(nomep);
-            elemento.setIngredienti(ingredientip);
-            elemento.setPrezzo(Float.parseFloat(prezzop));
-            elemento.setAllergeni(allergenip);
-            elemento.setCategoria(CategoriaPiatto.valueOf(categoria));
-            elemento.setLingua(LinguaPiatto.valueOf(lingua));
-            elemento.setMenu(menu);
-
-
-            ElementoAPI elementoAPI = BaseEndPoint.retrofit.create(ElementoAPI.class);
-            elementoAPI.aggiungiElemento(elemento, menu);
-
-            Call<Elemento> postdata = elementoAPI.aggiungiElemento(elemento, menu);
-            postdata.enqueue(new Callback<Elemento>() {
-                @Override
-                public void onResponse(Call<Elemento> call, Response<Elemento> response) {
-                    if (response.isSuccessful()) {
-                        Toast.makeText(GestioneElemento.this, "Piatto inserito!", Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(GestioneElemento.this, "Piatto già esistente.", Toast.LENGTH_SHORT).show();
-
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<Elemento> call, Throwable t) {
-                    Toast.makeText(GestioneElemento.this, "Piatto non inserito.", Toast.LENGTH_SHORT).show();
-                    Logger.getLogger(GestioneElemento.class.getName()).log(Level.SEVERE, "Errore!", t);
-                }
-            });
-
-
-        }
-    }
-
 
     private boolean checkValidation() {
         boolean validation=true;
 
-        if(prezzo.getText().toString().trim().length()<1 || ingredienti.getText().toString().trim().length()<1 || allergeni.getText().toString().length()<1)
+        if(prezzo.getText().toString().trim().length()<1 || nome.getText().toString().trim().length()<1)
         {
             Toast.makeText(GestioneElemento.this,"Uno dei campi può essere vuoto!",Toast.LENGTH_LONG).show();
             validation=false;

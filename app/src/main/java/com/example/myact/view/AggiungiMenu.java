@@ -72,7 +72,7 @@ public class AggiungiMenu extends AppCompatActivity implements MenuSupAdapter.Se
                     if (response.isSuccessful()) {
                         if (response.isSuccessful()) {
                             Toast.makeText(AggiungiMenu.this, "Menu aggiunto!", Toast.LENGTH_SHORT).show();
-
+                            loadMenu();
 
                         } else {
                             Toast.makeText(AggiungiMenu.this, "Menu già esistente.", Toast.LENGTH_SHORT).show();
@@ -125,7 +125,7 @@ public class AggiungiMenu extends AppCompatActivity implements MenuSupAdapter.Se
                     public void onClick(DialogInterface dialogInterface, int i) {
                         dialogInterface.dismiss();
 
-                        deleteMenu();
+                        deleteMenu(menuSup);
                     }
                 })
                 .setNegativeButton("NO", new DialogInterface.OnClickListener() {
@@ -137,20 +137,10 @@ public class AggiungiMenu extends AppCompatActivity implements MenuSupAdapter.Se
                 .create().show();
     }
 
-    private void deleteMenu() {
-        MenuSup menuSup = new MenuSup();
-        TextView listanomi = findViewById(R.id.listanomemenu);
-        TextView listaid = findViewById(R.id.listaidmenu);
-
-        String nome = String.valueOf(listanomi.getText());
-        int id = Integer.parseInt(listaid.getText().toString());
-
-
-        menuSup.setNomeMenu(nome);
-        menuSup.setIdMenu(id);
+    private void deleteMenu(MenuSup menu) {
 
         MenuSupAPI menuSupAPI = BaseEndPoint.retrofit.create(MenuSupAPI.class);
-        menuSupAPI.delete(id).enqueue(new Callback<ResponseBody>() {
+        menuSupAPI.delete(menu.getIdMenu()).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if(!response.isSuccessful())
@@ -158,6 +148,7 @@ public class AggiungiMenu extends AppCompatActivity implements MenuSupAdapter.Se
                     return;
                 }
                 Toast.makeText(AggiungiMenu.this, "Eliminazione effettuata!", Toast.LENGTH_SHORT).show();
+                loadMenu();
             }
 
             @Override

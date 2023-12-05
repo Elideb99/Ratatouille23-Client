@@ -24,7 +24,7 @@ public class CambiaPassword extends AppCompatActivity {
     private ImageButton indietrocambiapass;
     private Button buttonconferma;
     private EditText nuovapass, confermapass, emailAdmin;
-    boolean validation = checkValidation();
+
 
 
 
@@ -49,7 +49,7 @@ public class CambiaPassword extends AppCompatActivity {
         buttonconferma.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                boolean validation = checkValidation();
                 if (validation) {
                     Amministratore amministratore = new Amministratore();
 

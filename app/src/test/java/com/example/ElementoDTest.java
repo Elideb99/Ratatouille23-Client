@@ -41,66 +41,91 @@ public class ElementoDTest {
         MockitoAnnotations.initMocks(this);
     }
 
-   @Test
-    public void testEliminaElementotrue() throws IOException
+    @Test
+    public void testEliminaElementoDetailstrue() throws IOException
     {
         Call<ResponseBody> call = mock(Call.class);
-        when(elementoDAPI.deleteElementoDetails(eq("Tavolo1"), any(ElementoDetailsDTO.class))).thenReturn(call);
+        when(elementoDAPI.deleteElementoDetails(eq(1), any(ElementoDetailsDTO.class))).thenReturn(call);
         Response<ResponseBody> successResponse = Response.success(null);
         when(call.execute()).thenReturn(successResponse);
-        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails("Tavolo1", new ElementoDetailsDTO()).execute();
+        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(1, new ElementoDetailsDTO()).execute();
         assertEquals(200, response.code());
 
-        verify(elementoDAPI).deleteElementoDetails(eq("Tavolo1"), any(ElementoDetailsDTO.class));
+        verify(elementoDAPI).deleteElementoDetails(eq(1), any(ElementoDetailsDTO.class));
 
 
 
     }
     @Test
-    public void testEliminaElementoCampiNull() throws IOException
+    public void testEliminaElementoDetailsCampiNull() throws IOException
     {
+        int idElementod=0;
         Call<ResponseBody> call = mock(Call.class);
-        when(elementoDAPI.deleteElementoDetails(isNull(), isNull())).thenReturn(call);
+        when(elementoDAPI.deleteElementoDetails(eq(idElementod), isNull())).thenReturn(call);
 
         Response<ResponseBody> successResponse = Response.success(null);
         when(call.execute()).thenReturn(successResponse);
 
-        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(null, null).execute();
+        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(idElementod, null).execute();
         assertEquals(200, response.code());
 
-        verify(elementoDAPI).deleteElementoDetails(isNull(), isNull());
+        verify(elementoDAPI).deleteElementoDetails(eq(idElementod), isNull());
     }
 
     @Test
-    public void testEliminaElementoTavoloNull() throws IOException
+    public void testEliminaElementoDetailsIdNull() throws IOException
     {
+        int idElementod=0;
         Call<ResponseBody>call=mock(Call.class);
-        when(elementoDAPI.deleteElementoDetails(isNull(), any(ElementoDetailsDTO.class))).thenReturn(call);
+        when(elementoDAPI.deleteElementoDetails(eq(idElementod), any(ElementoDetailsDTO.class))).thenReturn(call);
 
-        Response<ResponseBody> errorResponse = Response.error(404,ResponseBody.create(null, "La stringa tavolo è null"));
+        Response<ResponseBody> errorResponse = Response.error(404,ResponseBody.create(null, "Id è null"));
         when(call.execute()).thenReturn(errorResponse);
-        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(null, new ElementoDetailsDTO()).execute();
+        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(idElementod, new ElementoDetailsDTO()).execute();
         assertEquals(404, response.code());
 
-        verify(elementoDAPI).deleteElementoDetails(isNull(), any(ElementoDetailsDTO.class));
-
+        verify(elementoDAPI).deleteElementoDetails(eq(idElementod), any(ElementoDetailsDTO.class));
     }
 
     @Test
-    public void testEliminaElementoClasseNull() throws IOException
+    public void testEliminaElementoDetailsIdToString() throws IOException
     {
+        String id = "1";
+
         Call<ResponseBody> call = mock(Call.class);
-        when(elementoDAPI.deleteElementoDetails(eq("Tavolo1"), isNull())).thenReturn(call);
+        when(elementoDAPI.deleteElementoDetails(eq(Integer.parseInt(id)), isNull())).thenReturn(call);
 
         Response<ResponseBody> successResponse = Response.success(null);
         when(call.execute()).thenReturn(successResponse);
 
-        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails("Tavolo1", null).execute();
-
+        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(Integer.parseInt(id), null).execute();
         assertEquals(200, response.code());
-        verify(elementoDAPI).deleteElementoDetails(eq("Tavolo1"),isNull());
+
+        verify(elementoDAPI).deleteElementoDetails(eq(Integer.parseInt(id)), isNull());
+
 
     }
+
+    @Test
+    public void testEliminaElementoDetailsClasseNull() throws IOException
+    {
+        Call<ResponseBody> call = mock(Call.class);
+        when(elementoDAPI.deleteElementoDetails(eq(1), isNull())).thenReturn(call);
+
+        Response<ResponseBody> successResponse = Response.success(null);
+        when(call.execute()).thenReturn(successResponse);
+
+        Response<ResponseBody> response = elementoDAPI.deleteElementoDetails(1, null).execute();
+
+        assertEquals(200, response.code());
+        verify(elementoDAPI).deleteElementoDetails(eq(1),isNull());
+
+    }
+
+
+
+
+
 
     @Test
     public void testSaveElementoDetails() throws IOException
@@ -129,7 +154,7 @@ public class ElementoDTest {
     }
 
     @Test
-    public void testSaveElementiDetailsCampiNull() throws IOException
+    public void testSaveElementoDetailsCampiNull() throws IOException
     {
 
         ElementoDetails elementoDetails = new ElementoDetails();
@@ -159,7 +184,7 @@ public class ElementoDTest {
     }
 
     @Test
-    public void testSaveElementiDetailsIntegerToString() throws IOException
+    public void testSaveElementoDetailsIntegerToString() throws IOException
     {
         ElementoDetails elementoDetails = new ElementoDetails();
         elementoDetails.setIdElementod(Integer.parseInt("8"));
@@ -244,7 +269,7 @@ public class ElementoDTest {
     }
 
     @Test
-    public void testUpdateElmentoDetailsIdString() throws IOException
+    public void testUpdateElementoDetailsIdString() throws IOException
     {
         String id = "1";
 

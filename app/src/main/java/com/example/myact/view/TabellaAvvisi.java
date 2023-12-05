@@ -21,6 +21,8 @@ import com.example.myact.presenter.retrofit.BaseEndPoint;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -102,8 +104,7 @@ public class TabellaAvvisi extends AppCompatActivity implements AvvisiAdapter.Se
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
                         dialogInterface.dismiss();
-
-                        deleteAvviso();
+                        deleteAvviso(avvisi);
                     }
                 })
                 .setNegativeButton("NO", new DialogInterface.OnClickListener() {
@@ -115,40 +116,27 @@ public class TabellaAvvisi extends AppCompatActivity implements AvvisiAdapter.Se
                 .create().show();
     }
 
-    private void deleteAvviso() {
-
-        TextView listatitoli=findViewById(R.id.listatitoloavvisi);
-        TextView listadescrizioni=findViewById(R.id.listadescrizioneavvisi);
-        TextView listadate=findViewById(R.id.listadataavvisi);
-
-        Avvisi avvisi=new Avvisi();
-        String titolo=String.valueOf(listatitoli.getText());
-        String descrizione=String.valueOf(listadescrizioni.getText());
-        String data=String.valueOf(listadate.getText());
-
-        avvisi.setTitoloAvvisi(titolo);
-        avvisi.setDescrizioneAvvisi(descrizione);
-        avvisi.setDataAvvisi(data);
-
+    private void deleteAvviso(Avvisi avviso) {
 
         AvvisiAPI avvisiAPI= BaseEndPoint.retrofit.create(AvvisiAPI.class);
-        avvisiAPI.eliminaAvvisi(titolo);
-
-        Call<ResponseBody> deletecall= avvisiAPI.eliminaAvvisi(titolo);
-        deletecall.enqueue(new Callback<ResponseBody>() {
+        avvisiAPI.eliminaAvvisi(avviso.getTitoloAvvisi()).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                if(!response.isSuccessful())
+                if(response.isSuccessful())
                 {
-                    return;
+                    Toast.makeText(TabellaAvvisi.this, "Avviso eliminato!", Toast.LENGTH_SHORT).show();
+                    loadAvvisi();
                 }
-                Toast.makeText(TabellaAvvisi.this, "Eliminazione effettuata!", Toast.LENGTH_SHORT).show();
+                else {
+                    Toast.makeText(TabellaAvvisi.this, "Errore.", Toast.LENGTH_SHORT).show();
+
+                }
             }
 
             @Override
             public void onFailure(Call<ResponseBody> call, Throwable t) {
+                Logger.getLogger(TabellaAvvisi.class.getName()).log(Level.SEVERE,"Errore!",t);
 
-                Toast.makeText(TabellaAvvisi.this, "Errore: "+t, Toast.LENGTH_SHORT).show();
             }
         });
 

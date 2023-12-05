@@ -103,7 +103,7 @@ public class LoginAddettoCucina extends AppCompatActivity {
     }
 
     private void openAvvisi() {
-        Intent intent=new Intent(this, AvvisiDipendente.class);
+        Intent intent=new Intent(this, TabellaAvvisiDipendente.class);
         startActivity(intent);
 
     }

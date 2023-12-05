@@ -22,7 +22,7 @@ public class CambiaPasswordSupervisore extends AppCompatActivity {
 
     Button confermapasswordsup;
     TextView inseriscilatuaemail,inseriscinuovapass;
-    boolean validation = checkValidation();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +36,7 @@ public class CambiaPasswordSupervisore extends AppCompatActivity {
         confermapasswordsup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                boolean validation = checkValidation();
                 if (validation) {
                     Dipendente dipendente = new Dipendente();
 

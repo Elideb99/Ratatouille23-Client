@@ -27,7 +27,7 @@ public class CambiaPasswordAddettoSala extends AppCompatActivity {
     private Button conferma,annulla;
     AlertDialog.Builder builder;
     private EditText emailDip,nuovapass;
-    boolean validation=checkValidation();
+
 
 
     @SuppressLint("MissingInflatedId")
@@ -51,7 +51,7 @@ public class CambiaPasswordAddettoSala extends AppCompatActivity {
         conferma.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                boolean validation=checkValidation();
                 if (validation) {
 
 

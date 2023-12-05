@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myact.R;
 import com.example.myact.model.ElementoDetailsDTO;
+import com.example.myact.view.TabellaOrdinazione;
 
 import java.util.List;
 

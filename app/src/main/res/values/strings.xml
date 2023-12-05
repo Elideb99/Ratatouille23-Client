@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">YOURACT</string>
-    <string name="iniziamo">Iniziamo</string>
+    <string name="app_name" translatable="false">RATATOUILLE23</string>
+    <string name="iniziamo" translatable="false">Iniziamo</string>
     <string-array name="lista_dipendenti">
         <item>>>Seleziona dipendente</item>
         <item>SUPERVISORE</item>
@@ -9,7 +9,7 @@
     </string-array>
 
     <string-array name="lista_attività">
-        <item>>Seleziona attività</item>
+        <item>>Seleziona tipo attività</item>
         <item>Ristorante</item>
         <item>Pizzeria</item>
         <item>Pub</item>
@@ -23,7 +23,7 @@
     </string-array>
     <string name="ACCEDI">accedi</string>
     <string name="pass_dimenticata">Password dimenticata?</string>
-    <string name="start">Il modo più semplice per gestire la tua attività...</string>
+    <string name="start" translatable="false">Il modo più semplice per gestire la tua attività...</string>
     <string name="cambia_lingua">CAMBIA LINGUA</string>
 
     <string-array name="lista_nomemenu">

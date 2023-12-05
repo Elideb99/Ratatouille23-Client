@@ -42,13 +42,18 @@ public class TabellaElementi extends AppCompatActivity implements ElementoAdapte
     private ArrayList<Elemento> elementi;
     ElementoAdapter elementoAdapter;
 
+    String nomecat;
+
+
+
+
 
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_tabella_antipasti);
+        setContentView(R.layout.activity_tabella_elementi);
 
 
         nomecategoria=findViewById(R.id.nomecategoria);
@@ -89,7 +94,10 @@ public class TabellaElementi extends AppCompatActivity implements ElementoAdapte
 
     private void openGestioneElemento() {
 
-        Intent intent=new Intent(this, GestioneElemento.class);
+        nomecat=nomecategoria.getText().toString();
+
+        Intent intent=new Intent(this,GestioneElemento.class);
+        intent.putExtra(GestioneElemento.NOMECATEGORIA,nomecat);
         startActivity(intent);
 
     }

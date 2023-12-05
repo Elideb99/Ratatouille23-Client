@@ -40,7 +40,7 @@ public class TabellaOrdinazione extends AppCompatActivity implements ElementoDAd
     private ArrayList<ElementoDetails> ordinazioni;
     ElementoDAdapter elementoDAdapter;
 
-    @SuppressLint("MissingInflatedId")
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -111,7 +111,7 @@ public class TabellaOrdinazione extends AppCompatActivity implements ElementoDAd
                     public void onClick(DialogInterface dialogInterface, int i) {
                         dialogInterface.dismiss();
 
-                        delete();
+                        delete(elementoDetails);
                     }
                 })
                 .setNegativeButton("NO", new DialogInterface.OnClickListener() {
@@ -123,31 +123,16 @@ public class TabellaOrdinazione extends AppCompatActivity implements ElementoDAd
                 .create().show();
     }
 
-    private void delete()
+    private void delete(ElementoDetailsDTO elementoDetailsDTO)
     {
-        String numerotavolo=tavolo.getText().toString();
-        TextView listanomi=findViewById(R.id.listanomeord);
-        TextView listanote=findViewById(R.id.listanoteord);
-        TextView listaquantita=findViewById(R.id.listaquantitaord);
-
-        String nome=String.valueOf(listanomi.getText());
-        String note=String.valueOf(listanote.getText());
-        String quantita=String.valueOf(listaquantita.getText());
-
-        ElementoDetailsDTO elementoDetailsDTO=new ElementoDetailsDTO();
-        elementoDetailsDTO.setFk_elemento(nome);
-        elementoDetailsDTO.setNote(note);
-        elementoDetailsDTO.setQuantita(Integer.parseInt(quantita));
-        elementoDetailsDTO.setTavolo(numerotavolo);
-
 
         ElementoDAPI elementoDAPI= BaseEndPoint.retrofit.create(ElementoDAPI.class);
-        elementoDAPI.deleteElementoDetails(numerotavolo,elementoDetailsDTO).enqueue(new Callback<ResponseBody>() {
+        elementoDAPI.deleteElementoDetails(elementoDetailsDTO.getId(),elementoDetailsDTO).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if(response.isSuccessful())
                 {
-                    Toast.makeText(TabellaOrdinazione.this, "Ordinazione eliminata!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(TabellaOrdinazione.this, "Piatto eliminato!", Toast.LENGTH_SHORT).show();
 
                 }
                 else {

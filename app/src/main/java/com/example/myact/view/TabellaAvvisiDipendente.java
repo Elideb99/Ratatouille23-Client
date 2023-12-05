@@ -11,6 +11,7 @@ import android.widget.Toast;
 import com.example.myact.R;
 import com.example.myact.presenter.adapter.AvvisiAdapter;
 import com.example.myact.model.Avvisi;
+import com.example.myact.presenter.adapter.AvvisiAdapterDip;
 import com.example.myact.presenter.retrofit.AvvisiAPI;
 import com.example.myact.presenter.retrofit.BaseEndPoint;
 
@@ -21,17 +22,17 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class AvvisiDipendente extends AppCompatActivity implements AvvisiAdapter.SelectedAvvisi {
+public class TabellaAvvisiDipendente extends AppCompatActivity implements AvvisiAdapterDip.SelectedAvvisiDip{
 
     RecyclerView recyclerView;
-    AvvisiAdapter adapter;
+    AvvisiAdapterDip adapter;
     private ArrayList<Avvisi> avvisis;
 
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_avvisi_dipendente);
+        setContentView(R.layout.activity_tabella_avvisi_dipendente);
 
         loadAvvisi();
         recyclerView=findViewById(R.id.recyclerviewavvisidipendente);
@@ -49,15 +50,15 @@ public class AvvisiDipendente extends AppCompatActivity implements AvvisiAdapter
 
             @Override
             public void onFailure(Call<List<Avvisi>> call, Throwable t) {
-                Toast.makeText(AvvisiDipendente.this,"Caricamento fallito",Toast.LENGTH_SHORT).show();
+                Toast.makeText(TabellaAvvisiDipendente.this,"Caricamento fallito",Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    private void populateListView(List<Avvisi> avvisiList) {
+    private void populateListView(List<Avvisi> avvisiListdip) {
         avvisis=new ArrayList<>();
-        avvisis.addAll(avvisiList);
-        adapter=new AvvisiAdapter(avvisiList,this);
+        avvisis.addAll(avvisiListdip);
+        adapter=new AvvisiAdapterDip(avvisiListdip,this);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(recyclerView.getContext()));
 
@@ -66,8 +67,7 @@ public class AvvisiDipendente extends AppCompatActivity implements AvvisiAdapter
     }
 
     @Override
-    public void selectedAvvisi(Avvisi avvisi) {
-
+    public void selectedAvvisiDip(Avvisi avvisi) {
 
     }
 }

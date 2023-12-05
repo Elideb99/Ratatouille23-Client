@@ -20,7 +20,6 @@ public class AvvisiAdapter extends RecyclerView.Adapter<AvvisiHolder>{
     private List<Avvisi> avvisiList;
 
     private SelectedAvvisi selectedAvvisi;
-    boolean visualizzato=false;
 
     public AvvisiAdapter(List<Avvisi> avvisiList, SelectedAvvisi selectedAvvisi)
     {
@@ -48,15 +47,6 @@ public class AvvisiAdapter extends RecyclerView.Adapter<AvvisiHolder>{
         holder.deleteimage.setOnClickListener(view -> {
                 selectedAvvisi.selectedAvvisi(avvisiList.get(position));
             });
-        holder.visibilityimage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                visualizzato=true;
-                int color=R.color.grigetto;
-                holder.itemView.setBackgroundColor(color);
-                holder.visibilityimage.setVisibility(View.INVISIBLE);
-            }
-        });
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

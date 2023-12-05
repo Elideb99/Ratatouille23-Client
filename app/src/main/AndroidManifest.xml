@@ -41,7 +41,7 @@
                 android:value="" />
         </activity>
         <activity
-            android:name=".view.AvvisiDipendente"
+            android:name=".view.TabellaAvvisiDipendente"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"

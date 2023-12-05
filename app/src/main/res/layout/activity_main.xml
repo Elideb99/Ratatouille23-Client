@@ -9,14 +9,13 @@
 
 
     <TextView
-        android:id="@+id/crashButton"
-        android:layout_width="214dp"
-        android:layout_height="64dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="108dp"
         android:gravity="center"
         android:inputType="textPersonName"
         android:minHeight="48dp"
-        android:text="YOUR ACT"
+        android:text="RATATOUILLE23"
         android:textColor="@color/black"
 
         android:textSize="40sp"

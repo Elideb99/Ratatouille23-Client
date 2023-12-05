@@ -34,8 +34,8 @@ public interface DipendenteAPI {
     @PATCH("/eliminaby/{emailDipendente}")
     Call<ResponseBody> eliminaDipendente(@Path("emailDipendente") String emailDipendente);
 
-    @POST("/amministratore/dipendente")
-    Call<Dipendente> inserisciDipendente(@Body Dipendente dipendente);
+    @PUT("/amministratore/dipendente")
+    Call<Map> inserisciDipendente(@Body Dipendente dipendente);
 
 
 }

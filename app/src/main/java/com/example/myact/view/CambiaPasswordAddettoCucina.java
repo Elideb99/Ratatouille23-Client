@@ -26,7 +26,7 @@ public class CambiaPasswordAddettoCucina extends AppCompatActivity {
     private Button confermabutton,annullabutton;
     private EditText email,password;
     AlertDialog.Builder builder;
-    boolean validation=checkValidation();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +48,7 @@ public class CambiaPasswordAddettoCucina extends AppCompatActivity {
         confermabutton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                boolean validation=checkValidation();
                 if (validation) {
                     builder.setTitle("Attenzione!!")
                             .setMessage("Sicuro di voler confermare?")

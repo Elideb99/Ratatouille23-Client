@@ -5,6 +5,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Environment;
+import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -318,9 +320,14 @@ public class GestioneConto extends AppCompatActivity {
 
     private void createPdf(String data,String table,List<List<String>> selectedItems,String conto) {
 
+
         Document document=new Document();
+       /* String folderPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath();
+        String filePath = folderPath + File.separator + "scontrino.pdf";*/
         String filePath = getExternalFilesDir(null) + File.separator + "scontrino.pdf";
         loadConto();
+      //  System.out.println("Il PDF verrà creato in: " + filePath);
+
 
         try {
             PdfWriter.getInstance(document, new FileOutputStream(filePath));
@@ -351,6 +358,7 @@ public class GestioneConto extends AppCompatActivity {
 
             document.close();
             Toast.makeText(this, "PDF creato con successo!", Toast.LENGTH_SHORT).show();
+
         } catch (DocumentException | FileNotFoundException e) {
             e.printStackTrace();
             Toast.makeText(this, "Errore durante la creazione del PDF." + e.getMessage(), Toast.LENGTH_SHORT).show();

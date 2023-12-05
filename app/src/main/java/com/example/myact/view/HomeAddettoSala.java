@@ -48,7 +48,7 @@ public class HomeAddettoSala extends AppCompatActivity {
     }
 
     private void openAvvisiDipendente() {
-        Intent intent=new Intent(this, AvvisiDipendente.class);
+        Intent intent=new Intent(this, TabellaAvvisiDipendente.class);
         startActivity(intent);
 
     }

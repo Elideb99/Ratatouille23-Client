@@ -21,6 +21,8 @@ import com.example.myact.presenter.retrofit.BaseEndPoint;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -45,7 +47,6 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
         aggiungiact.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 openAggiungiAttivita();
             }
         });
@@ -107,8 +108,7 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
                         dialogInterface.dismiss();
-
-                        deleteAttivita();
+                        deleteAttivita(attivita);
                     }
                 })
                 .setNegativeButton("NO", new DialogInterface.OnClickListener() {
@@ -120,38 +120,27 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
                 .create().show();
     }
 
-    private void deleteAttivita() {
-
-        Attivita attivita=new Attivita();
-
-        TextView listanome=findViewById(R.id.listanomeattivita);
-        TextView listaindirizzo=findViewById(R.id.listaindirizzoattivita);
-        TextView listatelefono=findViewById(R.id.listatelefonoattivita);
-
-        String nome=String.valueOf(listanome.getText());
-        String indirizzo=String.valueOf(listaindirizzo.getText());
-        String telefono=String.valueOf(listatelefono.getText());
-
-        attivita.setNomeAttivita(nome);
-        attivita.setIndirizzoAttivita(indirizzo);
-        attivita.setTelefonoAttivita(telefono);
+    private void deleteAttivita(Attivita attivita) {
 
         AttivitaAPI attivitaAPI=BaseEndPoint.retrofit.create(AttivitaAPI.class);
-        attivitaAPI.eliminaAttivita(nome);
-        Call<ResponseBody> deletecall=attivitaAPI.eliminaAttivita(nome);
-        deletecall.enqueue(new Callback<ResponseBody>() {
+        attivitaAPI.eliminaAttivita(attivita.getNomeAttivita()).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                if(!response.isSuccessful())
+                if(response.isSuccessful())
                 {
-                    return;
+                    Toast.makeText(TabellaAttivita.this, "Attività eliminata!", Toast.LENGTH_SHORT).show();
+                    loadAttivita();
                 }
-                Toast.makeText(TabellaAttivita.this, "Eliminazione effettuata!", Toast.LENGTH_SHORT).show();
+                else {
+                    Toast.makeText(TabellaAttivita.this, "Errore.", Toast.LENGTH_SHORT).show();
+
+                }
             }
 
             @Override
             public void onFailure(Call<ResponseBody> call, Throwable t) {
-                Toast.makeText(TabellaAttivita.this, "Errore: "+t, Toast.LENGTH_SHORT).show();
+                Logger.getLogger(TabellaAttivita.class.getName()).log(Level.SEVERE,"Errore!",t);
+
             }
         });
     }

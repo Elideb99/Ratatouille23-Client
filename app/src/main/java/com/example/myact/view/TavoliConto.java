@@ -15,7 +15,7 @@ public class TavoliConto extends AppCompatActivity {
     Button tavolo1,tavolo2,tavolo3,tavolo4,tavolo5,tavolo6;
     String t1,t2,t3,t4,t5,t6;
 
-    @SuppressLint("MissingInflatedId")
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

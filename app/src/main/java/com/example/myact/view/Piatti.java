@@ -2,6 +2,7 @@ package com.example.myact.view;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -24,7 +25,7 @@ public class Piatti extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_piatti);
-        tipo=tipotavolo.getText().toString();
+
 
         antipasti=findViewById(R.id.buttonantipastiord);
         antipasti.setOnClickListener(new View.OnClickListener() {
@@ -62,7 +63,7 @@ public class Piatti extends AppCompatActivity {
                 sendDataBevande();
             }
         });
-        dessert=findViewById(R.id.buttondessert);
+        dessert=findViewById(R.id.buttondessertord);
         dessert.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -91,6 +92,8 @@ public class Piatti extends AppCompatActivity {
 
     private void sendDataDessert() {
         f=dessert.getText().toString();
+        tipo=tipotavolo.getText().toString();
+
         Intent intent=new Intent(this, Prodotto.class);
         intent.putExtra(Prodotto.NOMECATEGORIA,f);
         intent.putExtra(Prodotto.TIPO,tipo);
@@ -99,6 +102,8 @@ public class Piatti extends AppCompatActivity {
 
     private void sendDataBevande() {
         e=bevande.getText().toString();
+        tipo=tipotavolo.getText().toString();
+
         Intent intent=new Intent(this, Prodotto.class);
         intent.putExtra(Prodotto.NOMECATEGORIA,e);
         intent.putExtra(Prodotto.TIPO,tipo);
@@ -107,6 +112,8 @@ public class Piatti extends AppCompatActivity {
 
     private void sendDataContorni() {
         d=contorni.getText().toString();
+        tipo=tipotavolo.getText().toString();
+
         Intent intent=new Intent(this, Prodotto.class);
         intent.putExtra(Prodotto.NOMECATEGORIA,d);
         intent.putExtra(Prodotto.TIPO,tipo);
@@ -115,6 +122,8 @@ public class Piatti extends AppCompatActivity {
 
     private void sendDataSecondi() {
         c=secondi.getText().toString();
+        tipo=tipotavolo.getText().toString();
+
         Intent intent=new Intent(this, Prodotto.class);
         intent.putExtra(Prodotto.NOMECATEGORIA,c);
         intent.putExtra(Prodotto.TIPO,tipo);
@@ -123,6 +132,8 @@ public class Piatti extends AppCompatActivity {
 
     private void sendDataPrimi() {
         b=primi.getText().toString();
+        tipo=tipotavolo.getText().toString();
+
 
         Intent intent=new Intent(this, Prodotto.class);
         intent.putExtra(Prodotto.NOMECATEGORIA,b);
@@ -139,6 +150,7 @@ public class Piatti extends AppCompatActivity {
 
     private void sendDataAntipasti() {
         a=antipasti.getText().toString();
+        tipo=tipotavolo.getText().toString();
 
         Intent intent=new Intent(this, Prodotto.class);
         intent.putExtra(Prodotto.NOMECATEGORIA,a);

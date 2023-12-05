@@ -17,7 +17,7 @@ public class Tavoli extends AppCompatActivity {
     String t1,t2,t3,t4,t5,t6;
 
 
-    @SuppressLint("MissingInflatedId")
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

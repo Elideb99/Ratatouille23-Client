@@ -77,20 +77,13 @@ public class LoginAdmin extends AppCompatActivity {
                         checkMapCall.enqueue(new Callback<Map>() {
                             @Override
                             public void onResponse(Call<Map> call, Response<Map> response) {
-                                String amministratore=usernameAdmin.getText().toString();
-
 
                                 if(response.isSuccessful()) {
 
                                     Bundle bundle = new Bundle();
-                                   /* bundle.putString("button_name", "login_button");
-                                    mFirebaseAnalytics.logEvent("custom_event", bundle);*/
                                     bundle.putString(FirebaseAnalytics.Param.METHOD,"login");
                                     mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.LOGIN, bundle);
-
-                                    Toast.makeText(LoginAdmin.this, "Login effettuato! con id "+amministratore, Toast.LENGTH_SHORT).show();
                                     openHomeAdmin();
-                                   // trackLoginEvent("admin_login", amministratore);
                                 }else
                                 {
                                     Toast.makeText(LoginAdmin.this, "Riprova.", Toast.LENGTH_SHORT).show();

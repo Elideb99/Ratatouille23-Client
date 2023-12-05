@@ -6,12 +6,16 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.myact.R;
 import com.example.myact.model.Avvisi;
+import com.example.myact.presenter.adapter.AvvisiAdapter;
 import com.example.myact.presenter.retrofit.AvvisiAPI;
 import com.example.myact.presenter.retrofit.BaseEndPoint;
+
+import org.w3c.dom.Text;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -25,9 +29,12 @@ import retrofit2.Response;
 
 public class AggiungiAvvisi extends AppCompatActivity {
 
-    EditText titolo,descrizione,data;
+    EditText titolo,descrizione;
     Button aggiungi;
-    boolean validation = checkValidation();
+    TextView data;
+
+
+
 
 
 
@@ -46,7 +53,7 @@ public class AggiungiAvvisi extends AppCompatActivity {
         aggiungi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                boolean validation = checkValidation();
                 if (validation) {
 
                     String title = String.valueOf(titolo.getText());

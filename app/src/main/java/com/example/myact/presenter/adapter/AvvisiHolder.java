@@ -13,9 +13,7 @@ import com.example.myact.R;
 public class AvvisiHolder extends RecyclerView.ViewHolder{
 
     TextView titolo,descrizione,data;
-    ImageView deleteimage,visibilityimage;
-
-
+    ImageView deleteimage;
 
 
 
@@ -26,7 +24,7 @@ public class AvvisiHolder extends RecyclerView.ViewHolder{
         descrizione=itemView.findViewById(R.id.listadescrizioneavvisi);
         data=itemView.findViewById(R.id.listadataavvisi);
         deleteimage=itemView.findViewById(R.id.deleteimage);
-        visibilityimage=itemView.findViewById(R.id.visibilityimage);
+
 
 
     }

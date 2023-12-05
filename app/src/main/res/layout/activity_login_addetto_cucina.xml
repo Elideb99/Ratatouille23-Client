@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.LoginAddettoCucina"
-    android:background="@color/lightyellow">
+    android:background="@color/lightyellow"
+    tools:context=".view.LoginAddettoCucina">
 
     <EditText
         android:id="@+id/emailAddettoCucina"
@@ -28,6 +28,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.337" />
+
+
+    <TextView
+        android:layout_width="367dp"
+        android:layout_height="23dp"
+        android:text="--------------------------------------------------------------------------------"
+        android:textColor="@color/black"
+        android:textSize="17dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.545"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.703" />
 
     <TextView
         android:id="@+id/signin"
@@ -96,6 +110,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.595" />
 
+
     <TextView
         android:id="@+id/passworddimenticatacucina"
         android:layout_width="184dp"
@@ -113,8 +128,7 @@
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.655" />
-
+        app:layout_constraintVertical_bias="0.645" />
 
     <androidx.constraintlayout.widget.Barrier
         android:layout_width="wrap_content"

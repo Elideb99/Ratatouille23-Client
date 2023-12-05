@@ -25,8 +25,8 @@ public interface ElementoDAPI {
     @GET("/elementod/get-all")
     Call<List<ElementoDetails>> visualizzaElementod();
 
-    @PATCH("/delete/{tavolo}")
-    Call<ResponseBody> deleteElementoDetails(@Path("tavolo") String tavolo, @Body ElementoDetailsDTO patchData);
+    @PATCH("/delete/{idElementod}")
+    Call<ResponseBody> deleteElementoDetails(@Path("idElementod") int idElementod, @Body ElementoDetailsDTO patchData);
 
     @PATCH("/update/{idElementod}")
     Call<ResponseBody> modificaElementoDetails(@Path("idElementod") int idElementod, @Body ElementoDetailsDTO patchData);
