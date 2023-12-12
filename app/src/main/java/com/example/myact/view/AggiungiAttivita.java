@@ -1,12 +1,27 @@
 package com.example.myact.view;
 
+import static android.Manifest.permission.READ_EXTERNAL_STORAGE;
+import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
+
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
+import android.Manifest;
+import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -15,10 +30,34 @@ import android.widget.Toast;
 
 import com.example.myact.R;
 import com.example.myact.model.Attivita;
+import com.example.myact.presenter.adapter.AvvisiAdapter;
 import com.example.myact.presenter.retrofit.AttivitaAPI;
 import com.example.myact.presenter.retrofit.BaseEndPoint;
 import com.github.dhaval2404.imagepicker.ImagePicker;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.database.ChildEventListener;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageException;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.PermissionToken;
+import com.karumi.dexter.listener.PermissionDeniedResponse;
+import com.karumi.dexter.listener.PermissionGrantedResponse;
+import com.karumi.dexter.listener.PermissionRequest;
+import com.karumi.dexter.listener.single.PermissionListener;
+import com.squareup.picasso.Picasso;
 
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -33,6 +72,10 @@ public class AggiungiAttivita extends AppCompatActivity {
     EditText nomeact,indirizzoact,cittaact,telefonoact;
     ImageView addimage;
     Spinner attività;
+    private Uri uri;
+
+    private static final String PREFS_NAME = "MyPrefsFile";
+    private static final String IMAGE_URI_KEY_PREFIX= "imageUri";
 
 
 
@@ -57,15 +100,37 @@ public class AggiungiAttivita extends AppCompatActivity {
 
 
 
-        if(intent.getExtras()!=null)
+        Attivita attivitaextras=(Attivita)intent.getSerializableExtra("attivita");
+
+        if(attivitaextras!=null)
         {
-            Attivita attivitaextras=(Attivita)intent.getSerializableExtra("attivita");
+
+            String tipoAttivita=intent.getStringExtra("tipoAttivita");
+
             nomeact.setText(attivitaextras.getNomeAttivita());
             indirizzoact.setText(attivitaextras.getIndirizzoAttivita());
             cittaact.setText(attivitaextras.getCittaAttivita());
             telefonoact.setText(attivitaextras.getTelefonoAttivita());
-        }
+            loadSavedImageForCurrentAttivita(attivitaextras);
 
+            ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                    this,
+                    R.array.lista_attività,
+                    android.R.layout.simple_spinner_item
+            );
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            attività.setAdapter(adapter);
+
+            if (tipoAttivita != null) {
+
+                int position = adapter.getPosition(tipoAttivita);
+                if (position != -1) {
+                    attività.setSelection(position);
+                }
+            }
+
+
+        }
 
         addimage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,48 +149,48 @@ public class AggiungiAttivita extends AppCompatActivity {
                 boolean validation = checkValidation();
                 if (validation) {
 
-                String nomeAttivita=String.valueOf(nomeact.getText());
-                String indirizzo=String.valueOf(indirizzoact.getText());
-                String citta=String.valueOf(cittaact.getText());
-                String telefono=String.valueOf(telefonoact.getText());
+                    String nomeAttivita=String.valueOf(nomeact.getText());
+                    String indirizzo=String.valueOf(indirizzoact.getText());
+                    String citta=String.valueOf(cittaact.getText());
+                    String telefono=String.valueOf(telefonoact.getText());
 
-                Attivita attivita=new Attivita();
-                attivita.setNomeAttivita(nomeAttivita);
-                attivita.setIndirizzoAttivita(indirizzo);
-                attivita.setCittaAttivita(citta);
-                attivita.setTelefonoAttivita(telefono);
+                    Attivita attivita=new Attivita();
+                    attivita.setNomeAttivita(nomeAttivita);
+                    attivita.setIndirizzoAttivita(indirizzo);
+                    attivita.setCittaAttivita(citta);
+                    attivita.setTelefonoAttivita(telefono);
 
-                AttivitaAPI attivitaAPI=BaseEndPoint.retrofit.create(AttivitaAPI.class);
-                attivitaAPI.modificaAttivita(attivita);
-                Call<Attivita> updatedata=attivitaAPI.modificaAttivita(attivita);
-                updatedata.enqueue(new Callback<Attivita>() {
-                    @Override
-                    public void onResponse(Call<Attivita> call, Response<Attivita> response) {
-                        try{
-                            if(response.isSuccessful())
+                    AttivitaAPI attivitaAPI=BaseEndPoint.retrofit.create(AttivitaAPI.class);
+                    attivitaAPI.modificaAttivita(attivita);
+                    Call<Attivita> updatedata=attivitaAPI.modificaAttivita(attivita);
+                    updatedata.enqueue(new Callback<Attivita>() {
+                        @Override
+                        public void onResponse(Call<Attivita> call, Response<Attivita> response) {
+                            try{
+                                if(response.isSuccessful())
+                                {
+                                    Toast.makeText(AggiungiAttivita.this, "Update effettuato!", Toast.LENGTH_SHORT).show();
+                                }
+                                else
+                                {
+                                    Toast.makeText(AggiungiAttivita.this,"Update fallito.",Toast.LENGTH_SHORT).show();
+
+
+                                }
+                            }catch (Exception e)
                             {
-                                Toast.makeText(AggiungiAttivita.this, "Update effettuato!", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(AggiungiAttivita.this,"Errore.",Toast.LENGTH_SHORT).show();
                             }
-                            else
-                            {
-                                Toast.makeText(AggiungiAttivita.this,"Update fallito.",Toast.LENGTH_SHORT).show();
-
-
-                            }
-                        }catch (Exception e)
-                        {
-                            Toast.makeText(AggiungiAttivita.this,"Errore.",Toast.LENGTH_SHORT).show();
                         }
-                    }
 
-                    @Override
-                    public void onFailure(Call<Attivita> call, Throwable t) {
-                        Logger.getLogger(AggiungiAttivita.class.getName()).log(Level.SEVERE,"Errore!",t);
+                        @Override
+                        public void onFailure(Call<Attivita> call, Throwable t) {
+                            Logger.getLogger(AggiungiAttivita.class.getName()).log(Level.SEVERE,"Errore!",t);
 
-                    }
-                });
+                        }
+                    });
 
-            }
+                }
             }
         });
 
@@ -148,36 +213,110 @@ public class AggiungiAttivita extends AppCompatActivity {
                     attivita.setTelefonoAttivita(telefono);
                     attivita.setTipoAttivita(tipo);
 
-                    AttivitaAPI attivitaAPI = BaseEndPoint.retrofit.create(AttivitaAPI.class);
-                    attivitaAPI.aggiungiAttivita(attivita);
-                    Call<Map> postdata = attivitaAPI.aggiungiAttivita(attivita);
-                    postdata.enqueue(new Callback<Map>() {
-                        @Override
-                        public void onResponse(Call<Map> call, Response<Map> response) {
-                            if (response.isSuccessful()) {
+                    if (uri != null) {
+
+
+                        AttivitaAPI attivitaAPI = BaseEndPoint.retrofit.create(AttivitaAPI.class);
+                        attivitaAPI.aggiungiAttivita(attivita);
+                        Call<Map> postdata = attivitaAPI.aggiungiAttivita(attivita);
+                        postdata.enqueue(new Callback<Map>() {
+                            @Override
+                            public void onResponse(Call<Map> call, Response<Map> response) {
                                 if (response.isSuccessful()) {
+                                    handleImageForAttivita(uri, attivita);
                                     Toast.makeText(AggiungiAttivita.this, "Attività aggiunta!", Toast.LENGTH_SHORT).show();
 
                                 } else {
                                     Toast.makeText(AggiungiAttivita.this, "Attività già esistente.", Toast.LENGTH_SHORT).show();
 
                                 }
-                            }
-                        }
 
-                        @Override
-                        public void onFailure(Call<Map> call, Throwable t) {
-                            Toast.makeText(AggiungiAttivita.this, "Attività non inserita.", Toast.LENGTH_SHORT).show();
-                            Logger.getLogger(AggiungiAttivita.class.getName()).log(Level.SEVERE, "Errore!", t);
-                        }
-                    });
+                            }
+
+                            @Override
+                            public void onFailure(Call<Map> call, Throwable t) {
+                                Toast.makeText(AggiungiAttivita.this, "Attività non inserita.", Toast.LENGTH_SHORT).show();
+                                Logger.getLogger(AggiungiAttivita.class.getName()).log(Level.SEVERE, "Errore!", t);
+                            }
+                        });
+                    }
+                    else
+                    {
+                        AttivitaAPI attivitaAPI = BaseEndPoint.retrofit.create(AttivitaAPI.class);
+                        attivitaAPI.aggiungiAttivita(attivita);
+                        Call<Map> postdata = attivitaAPI.aggiungiAttivita(attivita);
+                        postdata.enqueue(new Callback<Map>() {
+                            @Override
+                            public void onResponse(Call<Map> call, Response<Map> response) {
+                                if (response.isSuccessful()) {
+                                    handleImageForAttivita(uri, attivita);
+                                    Toast.makeText(AggiungiAttivita.this, "Attività aggiunta!", Toast.LENGTH_SHORT).show();
+
+                                } else {
+                                    Toast.makeText(AggiungiAttivita.this, "Attività già esistente.", Toast.LENGTH_SHORT).show();
+
+                                }
+
+                            }
+
+                            @Override
+                            public void onFailure(Call<Map> call, Throwable t) {
+                                Toast.makeText(AggiungiAttivita.this, "Attività non inserita.", Toast.LENGTH_SHORT).show();
+                                Logger.getLogger(AggiungiAttivita.class.getName()).log(Level.SEVERE, "Errore!", t);
+                            }
+                        });
+
+                    }
                 }
+
             }
         });
 
 
 
     }
+
+    private void handleImageForAttivita(Uri imageUri, Attivita attivita) {
+        if (imageUri != null) {
+            saveImage(imageUri, attivita);
+        }
+    }
+
+    private void saveImage(Uri uri, Attivita attivita) {
+        String imageUriKey = getImageUriKey(attivita);
+
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString(imageUriKey, uri.toString());
+        editor.apply();
+        Log.d("DEBUG", "Saved Image URI: " + uri.toString());
+
+        attivita.setImageUri(uri.toString());
+    }
+
+    private void loadSavedImageForCurrentAttivita(Attivita attivita) {
+        String imageUriKey = getImageUriKey(attivita);
+
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String imageUriString = prefs.getString(imageUriKey, null);
+
+        if (imageUriString != null) {
+            Uri imageUri = Uri.parse(imageUriString);
+            addimage.setImageURI(imageUri);
+        }
+    }
+
+    private String getImageUriKey(Attivita selectedAttivita) {
+        if (selectedAttivita != null && selectedAttivita.getNomeAttivita() != null) {
+            String elementoName = selectedAttivita.getNomeAttivita();
+            return IMAGE_URI_KEY_PREFIX + "_" + elementoName;
+        } else {
+            Log.e("AggiungiAttivita", "Oggetto selectedAttivita è nullo o getNomeAttivita restituisce un valore nullo");
+            return "";
+        }
+    }
+
+
     private boolean checkValidation() {
         boolean validation=true;
         if(nomeact.getText().toString().trim().length()<1 || indirizzoact.getText().toString().trim().length()<1 ||
@@ -195,8 +334,19 @@ public class AggiungiAttivita extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        Uri uri=data.getData();
-        addimage.setImageURI(uri);
+        if (resultCode == RESULT_OK && data != null) {
+            uri = data.getData();
+            addimage.setImageURI(uri);
+            Attivita attivita = (Attivita) getIntent().getSerializableExtra("attivita");
+
+            String imageUriKey = getImageUriKey(attivita);
+            SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putString(imageUriKey, uri.toString());
+            editor.apply();
+            Log.d("DEBUG", "Saved Image URI: " + uri.toString());
+            setResult(RESULT_OK);
+        }
     }
 
 }

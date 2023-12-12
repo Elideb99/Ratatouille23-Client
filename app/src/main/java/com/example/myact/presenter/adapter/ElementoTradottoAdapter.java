@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myact.R;
+import com.example.myact.model.Elemento;
 import com.example.myact.model.ElementoTradotto;
 
 import java.util.List;
@@ -36,7 +37,7 @@ public class ElementoTradottoAdapter extends RecyclerView.Adapter<ElementoHolder
         ElementoTradotto elementoTradotto=elementoTradottoList.get(position);
         holder.nome.setText(elementoTradotto.getNome());
         holder.prezzo.setText("");
-        holder.allergeni.setText(elementoTradotto.getIngredienti());
+        holder.ingredienti.setText(elementoTradotto.getIngredienti());
     }
 
     @Override

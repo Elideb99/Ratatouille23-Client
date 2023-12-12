@@ -16,7 +16,7 @@ import org.w3c.dom.Text;
 public class AttivitaHolder extends RecyclerView.ViewHolder {
 
     TextView nome,indirizzo,telefono;
-    ImageView deleteattivita,editattivita;
+    ImageView deleteattivita,editattivita,image;
 
 
 
@@ -27,6 +27,7 @@ public class AttivitaHolder extends RecyclerView.ViewHolder {
         telefono=itemView.findViewById(R.id.listatelefonoattivita);
         deleteattivita=itemView.findViewById(R.id.deleteattivita);
         editattivita=itemView.findViewById(R.id.editattivita);
+
 
 
     }

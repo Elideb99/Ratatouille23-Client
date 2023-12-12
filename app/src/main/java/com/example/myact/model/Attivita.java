@@ -13,13 +13,15 @@ public class Attivita implements Serializable {
 
 
 
+    String imageUri;
 
+    public String getImageUri() {
+        return imageUri;
+    }
 
-
-
-
-
-
+    public void setImageUri(String imageUri) {
+        this.imageUri = imageUri;
+    }
 
     @Override
     public String toString(){
@@ -30,6 +32,7 @@ public class Attivita implements Serializable {
                 ",cittaAttivita="+ cittaAttivita + '\'' +
                 ",telefonoAttivita="+ telefonoAttivita + '\'' +
                 ",tipoAttivita="+ tipoAttivita +'\'' +
+                ",imageUri="+ imageUri +'\'' +
                 '}';
     }
 
@@ -56,6 +59,7 @@ public class Attivita implements Serializable {
     public void setIndirizzoAttivita(String indirizzoAttivita) {
         this.indirizzoAttivita = indirizzoAttivita;
     }
+
 
 
 

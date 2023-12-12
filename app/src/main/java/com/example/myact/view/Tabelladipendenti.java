@@ -79,6 +79,13 @@ public class Tabelladipendenti extends AppCompatActivity implements DipendenteAd
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadDipendenti();
+    }
+
+
     private void filterList(String nomedipendente) {
 
         listafiltrata= new ArrayList<Dipendente>();

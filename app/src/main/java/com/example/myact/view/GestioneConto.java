@@ -1,11 +1,23 @@
 package com.example.myact.view;
 
-import androidx.appcompat.app.AppCompatActivity;
+import static android.Manifest.permission.READ_EXTERNAL_STORAGE;
+import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.documentfile.provider.DocumentFile;
+
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.pdf.PdfDocument;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.provider.DocumentsContract;
 import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -31,6 +43,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -87,6 +100,9 @@ public class GestioneConto extends AppCompatActivity {
         spinnerconto=findViewById(R.id.spinnerConto);
         loadConto();
 
+        ActivityCompat.requestPermissions(this,new String[]{WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE},PackageManager.PERMISSION_GRANTED);
+
+
         pdf=findViewById(R.id.buttongenerapdf);
         pdf.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -105,8 +121,6 @@ public class GestioneConto extends AppCompatActivity {
                 selectedItems.add(getSelectedItems(dessert));
 
                 createPdf(data, table, selectedItems, conto);
-
-
             }
         });
 
@@ -160,6 +174,8 @@ public class GestioneConto extends AppCompatActivity {
 
 
     }
+
+
 
     private List<String> getSelectedItems(Spinner spinnerElemento) {
         List<String> selectedItems = new ArrayList<>();
@@ -318,55 +334,59 @@ public class GestioneConto extends AppCompatActivity {
 
     }
 
+
     private void createPdf(String data,String table,List<List<String>> selectedItems,String conto) {
 
 
-        Document document=new Document();
-       /* String folderPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath();
-        String filePath = folderPath + File.separator + "scontrino.pdf";*/
-        String filePath = getExternalFilesDir(null) + File.separator + "scontrino.pdf";
-        loadConto();
-      //  System.out.println("Il PDF verrà creato in: " + filePath);
+        Document document = new Document();
+
+         String filePath=Environment.getExternalStorageDirectory().getPath() +"/Download/scontrino.pdf";
+         loadConto();
+         File file=new File(filePath);
 
 
         try {
-            PdfWriter.getInstance(document, new FileOutputStream(filePath));
-            document.open();
 
 
-            int size=30;
-            Font font=new Font(Font.FontFamily.TIMES_ROMAN,size);
+              PdfWriter.getInstance(document, new FileOutputStream(file));
 
-            document.add(new Paragraph(">>SCONTRINO<<       "+table,font));
-            document.add(new Paragraph("                         ",font));
-            document.add(new Paragraph("                         ",font));
+                document.open();
 
-            for(List<String> itemList:selectedItems)
-            {
-                for(String item:itemList)
-                {
-                    document.add(new Paragraph(item,font));
+                int size = 30;
+                Font font = new Font(Font.FontFamily.TIMES_ROMAN, size);
+
+                document.add(new Paragraph(">>SCONTRINO<<       " + table, font));
+                document.add(new Paragraph("                         ", font));
+                document.add(new Paragraph("                         ", font));
+
+                for (List<String> itemList : selectedItems) {
+                    for (String item : itemList) {
+                        document.add(new Paragraph(item, font));
+                    }
+                    document.add(new Paragraph("                         ", font));
                 }
-                document.add(new Paragraph("                         ",font));
+
+
+                document.add(new Paragraph("                         ", font));
+                document.add(new Paragraph("                         ", font));
+                document.add(new Paragraph("Conto totale= $" + conto, font));
+                document.add(new Paragraph("Scontrino emesso in data: " + data, font));
+
+                document.close();
+                Toast.makeText(this, "PDF creato con successo! : ", Toast.LENGTH_SHORT).show();
+
+
+
+            } catch (DocumentException | FileNotFoundException e) {
+                e.printStackTrace();
+                Toast.makeText(this, "Errore durante la creazione del PDF." + e.getMessage(), Toast.LENGTH_SHORT).show();
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-            
 
-            document.add(new Paragraph("                         ",font));
-            document.add(new Paragraph("                         ",font));
-            document.add(new Paragraph("Conto totale= $" + conto,font));
-            document.add(new Paragraph("Scontrino emesso in data: " +data,font));
-
-            document.close();
-            Toast.makeText(this, "PDF creato con successo!", Toast.LENGTH_SHORT).show();
-
-        } catch (DocumentException | FileNotFoundException e) {
-            e.printStackTrace();
-            Toast.makeText(this, "Errore durante la creazione del PDF." + e.getMessage(), Toast.LENGTH_SHORT).show();
-        } catch (IOException e) {
-            e.printStackTrace();
         }
 
-    }
+
 
 
     private void loadConto() {

@@ -92,6 +92,13 @@ public class TabellaElementi extends AppCompatActivity implements ElementoAdapte
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadElementi();
+    }
+
+
     private void openGestioneElemento() {
 
         nomecat=nomecategoria.getText().toString();

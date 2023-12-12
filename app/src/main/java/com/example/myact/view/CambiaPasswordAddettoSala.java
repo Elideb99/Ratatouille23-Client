@@ -80,9 +80,9 @@ public class CambiaPasswordAddettoSala extends AppCompatActivity {
 
     private boolean checkValidation() {
         boolean validation=true;
-        if(emailDip.getText().toString().trim().length()<1 || nuovapass.getText().toString().trim().length()<1)
+        if(emailDip.getText().toString().trim().length()<1 || (nuovapass.getText().toString().trim().length()<1 || nuovapass.getText().toString().equals("1234")) )
         {
-            Toast.makeText(CambiaPasswordAddettoSala.this,"Uno dei campi può essere vuoto!",Toast.LENGTH_LONG).show();
+            Toast.makeText(CambiaPasswordAddettoSala.this,"Errore!",Toast.LENGTH_LONG).show();
             validation=false;
 
         }

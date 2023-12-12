@@ -73,9 +73,9 @@ public class CambiaPasswordAddettoCucina extends AppCompatActivity {
     }
     private boolean checkValidation() {
         boolean validation=true;
-        if(email.getText().toString().trim().length()<1 || password.getText().toString().trim().length()<1)
+        if(email.getText().toString().trim().length()<1 || (password.getText().toString().trim().length()<1 || password.getText().toString().equals("1234")))
         {
-            Toast.makeText(CambiaPasswordAddettoCucina.this,"Uno dei campi può essere vuoto!",Toast.LENGTH_LONG).show();
+            Toast.makeText(CambiaPasswordAddettoCucina.this,"Errore!",Toast.LENGTH_LONG).show();
             validation=false;
 
         }

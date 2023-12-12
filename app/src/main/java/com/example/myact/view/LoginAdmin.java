@@ -83,6 +83,7 @@ public class LoginAdmin extends AppCompatActivity {
                                     Bundle bundle = new Bundle();
                                     bundle.putString(FirebaseAnalytics.Param.METHOD,"login");
                                     mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.LOGIN, bundle);
+                                    Toast.makeText(LoginAdmin.this, "Login effettuato!", Toast.LENGTH_SHORT).show();
                                     openHomeAdmin();
                                 }else
                                 {

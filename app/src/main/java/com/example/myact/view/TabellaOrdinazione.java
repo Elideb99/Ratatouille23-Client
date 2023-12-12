@@ -62,6 +62,13 @@ public class TabellaOrdinazione extends AppCompatActivity implements ElementoDAd
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadOrdinazione();
+    }
+
+
     private void loadOrdinazione() {
 
         String numerotavolo=tavolo.getText().toString();

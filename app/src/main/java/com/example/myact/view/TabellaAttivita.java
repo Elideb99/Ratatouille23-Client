@@ -1,5 +1,7 @@
 package com.example.myact.view;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -18,6 +20,12 @@ import com.example.myact.presenter.adapter.AttivitaAdapter;
 import com.example.myact.model.Attivita;
 import com.example.myact.presenter.retrofit.AttivitaAPI;
 import com.example.myact.presenter.retrofit.BaseEndPoint;
+import com.google.firebase.database.ChildEventListener;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +44,7 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
     private RecyclerView recyclerViewattivita;
     private ArrayList<Attivita> attivitas;
     AttivitaAdapter adapter;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,8 +69,13 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
 
 
     }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadAttivita();
+    }
 
-    private void loadAttivita() {
+    public void loadAttivita() {
         AttivitaAPI attivitaAPI = BaseEndPoint.retrofit.create(AttivitaAPI.class);
         attivitaAPI.visualizzaAttivita().enqueue(new Callback<List<Attivita>>() {
             @Override
@@ -92,6 +106,7 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
 
     private void openAggiungiAttivita() {
         Intent intent = new Intent(this, AggiungiAttivita.class);
+        intent.putExtra("resetImage",true);
         startActivity(intent);
 
 
@@ -147,6 +162,17 @@ public class TabellaAttivita extends AppCompatActivity implements AttivitaAdapte
 
     @Override
     public void editAttivita(Attivita attivita) {
-        startActivity(new Intent(TabellaAttivita.this,AggiungiAttivita.class).putExtra("attivita",attivita));
+        Intent intent = new Intent(TabellaAttivita.this, AggiungiAttivita.class);
+        intent.putExtra("attivita", attivita);
+        intent.putExtra("tipoAttivita", attivita.getTipoAttivita());
+        intent.putExtra("resetImage", true);
+        startActivity(intent);
+
+    }
+
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
     }
 }

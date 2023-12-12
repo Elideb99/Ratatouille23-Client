@@ -83,9 +83,9 @@ public class CambiaPasswordSupervisore extends AppCompatActivity {
 
         boolean validation=true;
 
-        if(inseriscilatuaemail.getText().toString().trim().length()<1 || inseriscinuovapass.getText().toString().trim().length()<1)
+        if(inseriscilatuaemail.getText().toString().trim().length()<1 ||(inseriscinuovapass.getText().toString().trim().length()<1 || inseriscinuovapass.getText().toString().equals("1234")))
         {
-            Toast.makeText(CambiaPasswordSupervisore.this,"Uno dei campi può essere vuoto!",Toast.LENGTH_LONG).show();
+            Toast.makeText(CambiaPasswordSupervisore.this,"Errore!",Toast.LENGTH_LONG).show();
             validation=false;
         }
         return validation;

@@ -40,6 +40,13 @@ public class TabellaAvvisiDipendente extends AppCompatActivity implements Avvisi
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadAvvisi();
+    }
+
+
     private void loadAvvisi() {
         AvvisiAPI avvisiAPI= BaseEndPoint.retrofit.create(AvvisiAPI.class);
         avvisiAPI.visualizzaAvvisi().enqueue(new Callback<List<Avvisi>>() {

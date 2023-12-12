@@ -11,8 +11,7 @@
         android:id="@+id/listanomeelementi"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-
-        android:layout_marginStart="92dp"
+        android:layout_marginStart="84dp"
         android:layout_marginTop="20dp"
         android:text="Nome Elemento"
         android:textColor="@color/black"
@@ -22,10 +21,11 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:id="@+id/textView17"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
 
-        android:layout_marginStart="20dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_marginTop="20dp"
         android:text="Elemento:"
         android:textColor="@color/black"
@@ -38,57 +38,53 @@
         android:id="@+id/listaprezzielementi"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
         android:text="Prezzo"
         android:textSize="16sp"
-
         android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toEndOf="@+id/textView15"
-        app:layout_constraintTop_toBottomOf="@id/listanomeelementi" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.338" />
 
     <TextView
         android:id="@+id/textView15"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginStart="68dp"
         android:text="Prezzo:"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/listanomeelementi" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/listanomeelementi"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.338" />
 
     <TextView
-        android:id="@+id/listaallergenielementi"
+        android:id="@+id/listaingredientielementi"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="12dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="12dp"
 
-        android:layout_marginTop="10dp"
-
-        android:text="Allergeni"
+        android:text="Ingredienti"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.887"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/listanomeelementi" />
+        app:layout_constraintStart_toEndOf="@+id/textView16"
+        app:layout_constraintTop_toBottomOf="@id/listanomeelementi" />
 
     <TextView
         android:id="@+id/textView16"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
-
-        android:layout_marginTop="20dp"
-
-
-        android:text="Allergeni:"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        android:text="Ingredienti:"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.672"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/listanomeelementi" />
+        app:layout_constraintTop_toBottomOf="@id/textView17" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

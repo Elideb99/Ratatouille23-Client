@@ -36,6 +36,8 @@ public class TabellaAvvisi extends AppCompatActivity implements AvvisiAdapter.Se
 
     AvvisiAdapter adapter;
     RecyclerView recyclerView;
+   // private static final int UPDATE_TABELLA = 1;
+
 
 
 
@@ -56,6 +58,12 @@ public class TabellaAvvisi extends AppCompatActivity implements AvvisiAdapter.Se
                 openAggiungiAvvisi();
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadAvvisi();
     }
 
     private void loadAvvisi() {

@@ -42,7 +42,7 @@ public class ElementoAdapter extends RecyclerView.Adapter<ElementoHolder> {
 
         holder.nome.setText(elemento.getNome());
         holder.prezzo.setText(String.valueOf(elemento.getPrezzo()));
-        holder.allergeni.setText(elemento.getAllergeni());
+        holder.ingredienti.setText(elemento.getIngredienti());
         holder.itemView.setOnClickListener(view -> {
             selectedElemento.selectedElemento(elementoList.get(position));
         });
