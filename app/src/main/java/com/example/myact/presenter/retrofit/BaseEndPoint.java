@@ -2,6 +2,8 @@ package com.example.myact.presenter.retrofit;
 
 import com.example.myact.BuildConfig;
 
+import com.example.myact.BuildConfig;
+
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
