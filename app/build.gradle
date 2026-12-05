@@ -6,6 +6,8 @@ android {
     compileSdk 33
 
     defaultConfig {
+        def apiBaseUrl = project.findProperty('API_BASE_URL') ?: 'http://10.0.2.2:8080/'
+        buildConfigField 'String', 'API_BASE_URL', '"' + apiBaseUrl + '"'
         applicationId "com.example.myact"
         minSdk 28
         targetSdk 33
@@ -27,6 +29,7 @@ android {
     }
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
